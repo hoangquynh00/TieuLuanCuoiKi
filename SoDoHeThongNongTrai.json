@@ -1,0 +1,517 @@
+[
+    {
+        "id": "704c8b3cbddcfca4",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "eec87069a1c60adf",
+        "type": "mqtt in",
+        "z": "704c8b3cbddcfca4",
+        "name": "",
+        "topic": "quynh/nongtrai/cambien",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "c4f85b3168a3f963",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "fc6fa0882883278f",
+                "c038052c0fc189fa"
+            ]
+        ]
+    },
+    {
+        "id": "fc6fa0882883278f",
+        "type": "switch",
+        "z": "704c8b3cbddcfca4",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "motion_detected",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "no_motion",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "system_off",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 390,
+        "y": 220,
+        "wires": [
+            [
+                "0c95722ada44e8b1"
+            ],
+            [
+                "b81115151ce29a76"
+            ],
+            [
+                "fa261e6ab2b2ceee",
+                "8d8b81d16a76c52c"
+            ]
+        ]
+    },
+    {
+        "id": "0c95722ada44e8b1",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "Trạng thái cảnh báo",
+        "func": "msg.original = msg.payload;\n\nmsg.payload = {\n    status: \"danger\",\n    text: \"🚨 CẢNH BÁO: Có chuyển động trong nông trại!\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 40,
+        "wires": [
+            [
+                "a46898c8d0fd54c2",
+                "d857987d1b6c9718",
+                "e1d4349a8250aa50"
+            ]
+        ]
+    },
+    {
+        "id": "b81115151ce29a76",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "Trạng thái an toàn ",
+        "func": "msg.original = msg.payload;\n\nmsg.payload = {\n    status: \"safe\",\n    text: \"✅ An toàn: Không có chuyển động\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 120,
+        "wires": [
+            [
+                "a46898c8d0fd54c2",
+                "d857987d1b6c9718",
+                "e1d4349a8250aa50"
+            ]
+        ]
+    },
+    {
+        "id": "fa261e6ab2b2ceee",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "Trạng thái hệ thống tắt ",
+        "func": "msg.original = msg.payload;\n\nmsg.payload = {\n    status: \"off\",\n    text: \"⛔ Hệ thống đang tắt\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 200,
+        "wires": [
+            [
+                "a46898c8d0fd54c2",
+                "d857987d1b6c9718",
+                "e1d4349a8250aa50"
+            ]
+        ]
+    },
+    {
+        "id": "9ceac2e58a87e2e4",
+        "type": "mqtt out",
+        "z": "704c8b3cbddcfca4",
+        "name": "",
+        "topic": "quynh/nongtrai/control",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "db16f01cff811bd2",
+        "x": 540,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "aa007d9f386842c3",
+        "type": "ui_button",
+        "z": "704c8b3cbddcfca4",
+        "name": "",
+        "group": "d5e773b73b0c85e0",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Bật hệ thống",
+        "tooltip": "",
+        "color": "green",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 150,
+        "y": 500,
+        "wires": [
+            [
+                "9ceac2e58a87e2e4"
+            ]
+        ]
+    },
+    {
+        "id": "e463b4fd69069268",
+        "type": "ui_button",
+        "z": "704c8b3cbddcfca4",
+        "name": "",
+        "group": "d5e773b73b0c85e0",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "label": "Tắt hệ thống",
+        "tooltip": "",
+        "color": "red",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 150,
+        "y": 640,
+        "wires": [
+            [
+                "9ceac2e58a87e2e4"
+            ]
+        ]
+    },
+    {
+        "id": "a46898c8d0fd54c2",
+        "type": "ui_text",
+        "z": "704c8b3cbddcfca4",
+        "group": "7f71bc07e64559fb",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Trạng thái an ninh",
+        "format": "{{msg.payload.text}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 1110,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "49b755d9d0352f69",
+        "type": "ui_template",
+        "z": "704c8b3cbddcfca4",
+        "group": "d5e773b73b0c85e0",
+        "name": "Nút Hệ Thống",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "format": "<style>\n.nr-dashboard-cardtitle {\n    text-align: center !important;\n    width: 100%;\n    font-weight: bold;\n    font-size: 18px;\n}\n\n.nr-dashboard-toolbar-title {\n    text-align: center !important;\n    width: 100%;\n    font-size: 20px;\n}\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1080,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d857987d1b6c9718",
+        "type": "ui_template",
+        "z": "704c8b3cbddcfca4",
+        "group": "7f71bc07e64559fb",
+        "name": "Đồ họa giám sát an ninh",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"text-align:center; padding:20px;\">\n    <div class=\"led\" ng-class=\"msg.payload.status\"></div>\n\n    <div style=\"margin-top:15px; font-size:24px; font-weight:bold;\">\n        {{msg.payload.text}}\n    </div>\n\n    <div style=\"margin-top:15px;\">\n        <img ng-if=\"msg.payload.status === 'danger'\"\n             src=\"https://cdn-icons-png.flaticon.com/512/564/564619.png\"\n             style=\"width:120px;\">\n\n        <img ng-if=\"msg.payload.status === 'safe'\"\n             src=\"https://cdn-icons-png.flaticon.com/512/190/190411.png\"\n             style=\"width:120px;\">\n\n        <img ng-if=\"msg.payload.status === 'off'\"\n             src=\"https://cdn-icons-png.flaticon.com/512/1828/1828665.png\"\n             style=\"width:120px;\">\n    </div>\n\n    <div style=\"margin-top:15px; font-size:30px;\">\n        <span ng-if=\"msg.payload.status === 'danger'\">🚨🔔</span>\n        <span ng-if=\"msg.payload.status === 'safe'\">✅</span>\n        <span ng-if=\"msg.payload.status === 'off'\">⛔</span>\n    </div>\n</div>\n\n<!-- 🔊 AUDIO -->\n<audio id=\"alarmAudio\" preload=\"auto\">\n  <source src=\"https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg\" type=\"audio/ogg\">\n</audio>\n\n<script>\n(function(scope) {\n    scope.$watch('msg', function(msg) {\n        if (!msg) return;\n\n        var audio = document.getElementById(\"alarmAudio\");\n        if (!audio) return;\n\n        // 🚨 Có chuyển động -> hú\n        if (msg.payload.status === \"danger\") {\n            audio.currentTime = 0;\n            audio.play().catch(function(err) {\n                console.log(\"Trinh duyet chan am thanh:\", err);\n            });\n        }\n\n        // ✅ hoặc ⛔ -> tắt còi\n        if (msg.payload.status === \"safe\" || msg.payload.status === \"off\") {\n            audio.pause();\n            audio.currentTime = 0;\n        }\n    });\n})(scope);\n</script>\n\n<style>\n    .led {\n        width: 60px;\n        height: 60px;\n        border-radius: 50%;\n        margin: auto;\n        background: gray;\n    }\n\n    .safe {\n        background: green;\n        box-shadow: 0 0 15px green;\n    }\n\n    .danger {\n        background: red;\n        box-shadow: 0 0 20px red;\n        animation: blink 0.5s infinite;\n    }\n\n    .off {\n        background: gray;\n        box-shadow: 0 0 10px gray;\n    }\n\n    @keyframes blink {\n        0% { opacity: 1; }\n        50% { opacity: 0.2; }\n        100% { opacity: 1; }\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1130,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e1d4349a8250aa50",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "Giới hạn email 3 phút",
+        "func": "let lastSent = flow.get(\"lastSent\") || 0;\nlet now = Date.now();\nlet cooldown = 3 * 60 * 1000;\n\nif (msg.original === \"motion_detected\") {\n    if (now - lastSent >= cooldown) {\n        flow.set(\"lastSent\", now);\n        msg.topic = \"Cảnh báo an ninh\";\n        msg.payload = \"Phát hiện chuyển động tại nông trại!\";\n        return msg;\n    }\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 200,
+        "wires": [
+            [
+                "07c746558d01f52c"
+            ]
+        ]
+    },
+    {
+        "id": "07c746558d01f52c",
+        "type": "e-mail",
+        "z": "704c8b3cbddcfca4",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "22T1020381@husc.edu.vn",
+        "dname": "",
+        "x": 1420,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "8d8b81d16a76c52c",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "logic điều khiển còi hú + giới hạn thời gian (3 phút)",
+        "func": "let value = msg.original || msg.payload;\n\nif (value === \"motion_detected\") {\n    msg.payload = \"play_alarm\";\n    return msg;\n}\n\nif (value === \"no_motion\" || value === \"system_off\") {\n    msg.payload = \"stop_alarm\";\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c038052c0fc189fa",
+        "type": "function",
+        "z": "704c8b3cbddcfca4",
+        "name": "lịch sử phát hiện chuyển động",
+        "func": "let logs = flow.get(\"logs\") || [];\n\nlet now = new Date();\nlet time = now.toLocaleTimeString(\"vi-VN\");\n\nlet value = String(msg.payload).trim();\nlet text = \"\";\n\nif (value === \"motion_detected\") {\n    text = time + \" - Phát hiện chuyển động\";\n} else if (value === \"no_motion\") {\n    text = time + \" - Không còn chuyển động\";\n} else if (value === \"system_off\") {\n    text = time + \" - Hệ thống đã tắt\";\n} else {\n    return null;\n}\n\nlogs.unshift(text);\n\nif (logs.length > 10) {\n    logs = logs.slice(0, 10);\n}\n\nflow.set(\"logs\", logs);\n\nmsg.payload = logs;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 380,
+        "wires": [
+            [
+                "b9312f872228b3d8"
+            ]
+        ]
+    },
+    {
+        "id": "b9312f872228b3d8",
+        "type": "ui_template",
+        "z": "704c8b3cbddcfca4",
+        "group": "0e368cccc5f13d29",
+        "name": "Đồ họa lịch sử phát hiện chuyển động",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<div style=\"padding:16px; background:white; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1);\">\n    <div style=\"font-size:22px; font-weight:bold; color:#1296db; margin-bottom:12px; text-align:center;\">\n        Lịch sử hoạt động\n    </div>\n\n    <div ng-if=\"msg.payload && msg.payload.length > 0\">\n        <div ng-repeat=\"item in msg.payload track by $index\"\n            style=\"padding:10px; margin-bottom:8px; background:#f5f5f5; border-left:4px solid #1296db; border-radius:8px;\">\n            {{item}}\n        </div>\n    </div>\n\n    <div ng-if=\"!msg.payload || msg.payload.length === 0\" style=\"color:gray; text-align:center;\">\n        Chưa có hoạt động nào\n    </div>\n</div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1170,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "8224559a4f4f42c2",
+        "type": "ui_spacer",
+        "z": "704c8b3cbddcfca4",
+        "name": "spacer",
+        "group": "3c63349202c33cd8",
+        "order": 2,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "9e88858b0d3f5cf7",
+        "type": "ui_spacer",
+        "z": "704c8b3cbddcfca4",
+        "name": "spacer",
+        "group": "3c63349202c33cd8",
+        "order": 4,
+        "width": 3,
+        "height": 1
+    },
+    {
+        "id": "c4f85b3168a3f963",
+        "type": "mqtt-broker",
+        "name": "mosquitto",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "node_red_quynh",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "db16f01cff811bd2",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "test.mosquitto.org",
+        "port": 1883,
+        "clientid": "quynh_farm_monitor",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "d5e773b73b0c85e0",
+        "type": "ui_group",
+        "name": "Điều khiển hệ thống",
+        "tab": "18ad08627b1da68f",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "7f71bc07e64559fb",
+        "type": "ui_group",
+        "name": "Trạng thái an ninh",
+        "tab": "18ad08627b1da68f",
+        "order": 2,
+        "disp": true,
+        "width": 8,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "0e368cccc5f13d29",
+        "type": "ui_group",
+        "name": "Lịch sử hoạt động",
+        "tab": "18ad08627b1da68f",
+        "order": 4,
+        "disp": true,
+        "width": 12,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "3c63349202c33cd8",
+        "type": "ui_group",
+        "name": "Điều khiển hệ thống",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": "center-title"
+    },
+    {
+        "id": "18ad08627b1da68f",
+        "type": "ui_tab",
+        "name": "Giám sát",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "ef993c9bd94f3430",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6",
+            "node-red-node-email": "5.2.1"
+        }
+    }
+]
